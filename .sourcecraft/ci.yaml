@@ -1,0 +1,12 @@
+on:
+  push:
+
+workflows:
+  build:
+    tasks:
+      - name: build-mkdocs
+        cubes:
+          - name: setup
+            script:
+              - pip install -r requirements.txt
+              - mkdocs build
